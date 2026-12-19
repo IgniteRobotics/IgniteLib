@@ -12,12 +12,9 @@ import java.util.List;
 import java.util.function.Supplier;
 
 /**
- * Logs CAN bus health for the roboRIO bus and each CANivore to the wpilog, under {@code
- * /Flashpoint/CANBus/<bus>/}: {@code Utilization} (0 to 1), {@code BusOffCount}, {@code
- * TxFullCount}, {@code ReceiveErrorCount}, {@code TransmitErrorCount}, and {@code Status} (the
- * Phoenix status of the read; CANivores only). Flashpoint uses these to tell a noisy or
- * badly-terminated bus (rising error counts) from a single device dropping out.
- *
+ * Logs a {@code CanBusSample} for the roboRIO bus and each CANivore to the wpilog, under {@code /Flashpoint/CANBus/<bus>/}. 
+ * Flashpoint uses these health readings to tell a noisy or badly-terminated bus (rising error counts) from a single device dropping out.
+ * 
  * <p>Samples at 10 Hz on a {@link Notifier} thread, so it never runs in the robot loop. Entries are
  * written only when a value changes. Call {@link #start} once after {@code DataLogManager.start()}.
  * It never throws into robot code.
@@ -26,7 +23,7 @@ public final class CanBusStatusLogger {
   public static final String ENTRY_PREFIX = "/Flashpoint/CANBus/";
   public static final double PERIOD_S = 0.1;
 
-  private static final List<BusEntries> buses = new ArrayList<>();
+  private static final List<BusEntries> buses = new ArrayList<>(); 
   private static Notifier notifier;
 
   private CanBusStatusLogger() {}
@@ -61,6 +58,9 @@ public final class CanBusStatusLogger {
     }
   }
 
+  /* Converst standardized health readings from a supplier into logged data entries
+   * Updated every run of the thread's callback
+  */
   private static final class BusEntries {
     private final Supplier<CanBusSample> reader;
     private final DoubleLogEntry utilization;
